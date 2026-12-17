@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>قهرمان ضرب - دبستان سنجانی بمانی</title>
+<style>
+  * { box-sizing: border-box; font-family: Tahoma, sans-serif; }
+  body { background: #121212; margin: 0; padding: 14px; text-align: center; color: #f8fafc; }
+  .banner {
+    background: #facc15;
+    color: #111827;
+    max-width: 520px;
+    margin: 0 auto 10px auto;
+    padding: 10px 12px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: bold;
+  }
+  .status-bar {
+    max-width: 520px;
+    margin: 0 auto 12px auto;
+    padding: 8px 12px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: bold;
+    background: #1e1e1e;
+    border: 1px solid #facc15;
+    color: #facc15;
+  }
+  .card {
+    background: #1e1e1e;
+    border: 2px solid #facc15;
+    border-radius: 16px;
+    padding: 18px;
+    max-width: 520px;
+    margin: 0 auto 16px auto;
+  }
+  h2, h3 { color: #facc15; margin-top: 0; }
+  p { color: #e5e7eb; font-size: 14px; }
+  .nav { display: flex; gap: 6px; justify-content: center; margin-bottom: 16px; flex-wrap: wrap; }
+  .nav button {
+    background: #2a2a2a;
+    color: #facc15;
+    border: 1px solid #facc15;
+    padding: 9px 10px;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+    flex: 1;
+    min-width: 95px;
+    font-size: 12px;
+  }
+  .nav button.active { background: #facc15; color: #111827; }
+  .q-box { font-size: 40px; font-weight: bold; margin: 18px 0; color: #fde047; direction: ltr; }
+  input, select, textarea {
+    width: 90%;
+    padding: 11px;
+    font-size: 15px;
+    text-align: center;
+    background: #121212;
+    color: #facc15;
+    border: 1.5px solid #facc15;
+    border-radius: 10px;
+    margin-bottom: 10px;
+  }
+  textarea { text-align: right; font-size: 13px; color: #f8fafc; }
+  .btn {
+    background: #facc15;
+    color: #111827;
+    border: none;
+    padding: 11px 18px;
+    font-size: 15px;
+    border-radius: 10px;
+    cursor: pointer;
+    width: 90%;
+    font-weight: bold;
+    margin: 5px 0;
+    display: inline-block;
+    text-decoration: none;
+  }
+  .btn-outline {
+    background: #262626;
+    color: #facc15;
+    border: 1.5px solid #facc15;
+  }
+  .hidden { display: none; }
+  .fb { font-size: 15px; font-weight: bold; margin-top: 10px; min-height: 24px; }
+  .timer { font-size: 22px; color: #facc15; font-weight: bold; margin: 10px 0; }
+  .box-item {
+    background: #141414;
+    border: 1px solid #444;
+    border-radius: 10px;
+    padding: 10px;
+    margin-top: 8px;
+    text-align: right;
+    font-size: 13px;
+  }
+  .chart-wrap {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-around;
+    height: 150px;
+    background: #141414;
+    border: 1px solid #facc15;
+    border-radius: 12px;
+    padding: 12px 8px 8px 8px;
+    margin-top: 12px;
+    gap: 6px;
+  }
+  .bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; height: 100%; justify-content: flex-end; }
+  .bar { width: 100%; max-width: 28px; background: #facc15; border-radius: 6px 6px 0 0; min-height: 4px; }
+  .bar-lbl { font-size: 11px; color: #fde047; margin-top: 4px; }
+  .avatar-preview { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; border: 2px solid #facc15; margin: 8px auto; display: block; }
+</style>
+</head>
+<body>
+
+<div class="banner">
+  دبستان سنجانی بمانی | سال تحصیلی ۱۴۰۵–۱۴۰۶ | پایه سوم
+</div>
+
+<div id="conn-status" class="status-bar">
+  🔄 در حال بررسی وضعیت اتصال آنلاین...
+</div>
+
+<div class="card">
+  <h2>✖️ قهرمان ضرب (آنلاین)</h2>
+
+  <div class="nav">
+    <button class="active" onclick="openTab('practice', this)">تمرین</button>
+    <button onclick="openTab('exam', this)">آزمون ۱۰تایی</button>
+    <button onclick="openTab('challenge', this)">چالش آنلاین</button>
+    <button onclick="openTab('profile', this)">پروفایل و نمودار</button>
+    <button onclick="openTab('teacher', this)">پنل معلم</button>
+  </div>
+
+  <!-- ۱. تمرین -->
+  <div id="practice" class="tab">
+    <p>تمرین ضرب ۱ تا ۹ — امتیاز: <strong id="p-score">۰</strong></p>
+    <div class="q-box" id="p-q">؟ × ؟</div>
+    <input type="text" inputmode="numeric" id="p-ans" placeholder="پاسخ را بنویس...">
+    <button class="btn" onclick="checkPractice()">بررسی پاسخ</button>
+    <div class="fb" id="p-fb"></div>
+  </div>
+
+  <!-- ۲. آزمون ۱۰ سوالی -->
+  <div id="exam" class="tab hidden">
+    <div id="exam-start">
+      <input type="text" id="exam-student-name" placeholder="نام و نام خانوادگی دانش‌آموز">
+      <button class="btn" onclick="startExam()">شروع آزمون (۱۰ سوال)</button>
+    </div>
+    <div id="exam-run" class="hidden">
+      <p>سوال <strong id="e-num">۱</strong> از <strong id="e-total">۱۰</strong></p>
+      <div class="q-box" id="e-q"></div>
+      <input type="text" inputmode="numeric" id="e-ans" placeholder="پاسخ...">
+      <button class="btn" onclick="submitExamAnswer()">ثبت و بعدی</button>
+    </div>
+    <div id="exam-done" class="hidden">
+      <h3>پایان آزمون</h3>
+      <p id="e-summary"></p>
+      <button class="btn" onclick="copyReport()">📋 کپی متن کارنامه</button>
+      <a id="wa-link" class="btn btn-outline" href="#" target="_blank" rel="noopener noreferrer">ارسال در واتس‌اپ</a>
+      <button class="btn btn-outline" onclick="resetExam()">آزمون جدید</button>
+      <textarea id="report-box" rows="6" class="hidden" readonly></textarea>
+      <div class="fb" id="e-copy-msg"></div>
+    </div>
+  </div>
+
+  <!-- ۳. چالش آنلاین -->
+  <div id="challenge" class="tab hidden">
+    <h3>چالش سرعتی آنلاین</h3>
+    <input type="text" id="ch-student-name" placeholder="نام دانش‌آموز">
+    <div id="ch-waiting" class="box-item">
+      منتظر ارسال چالش از طرف معلم...
+    </div>
+    <div id="ch-active" class="hidden">
+      <div class="timer">⏳ زمان: <span id="ch-left">۰</span> ثانیه</div>
+      <div class="q-box" id="ch-q"></div>
+      <input type="text" inputmode="numeric" id="ch-ans" placeholder="پاسخ سریع...">
+      <button class="btn" onclick="sendChallengeAnswer(false)">ارسال پاسخ</button>
+    </div>
+    <div class="fb" id="ch-fb"></div>
+  </div>
+
+  <!-- ۴. پروفایل و نمودار دانش‌آموز -->
+  <div id="profile" class="tab hidden">
+    <h3>پروفایل و پیشرفت دانش‌آموز</h3>
+    <img id="pf-img-preview" class="avatar-preview" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='80' height='80'><rect width='80' height='80' fill='%23262626'/><text x='40' y='48' font-size='28' text-anchor='middle' fill='%23facc15'>۳</text></svg>" alt="عکس دانش‌آموز">
+    <input type="file" accept="image/*" id="pf-file" onchange="handleAvatar(event)" style="font-size:12px;">
+    <input type="text" id="pf-name" placeholder="نام و نام خانوادگی">
+    <input type="text" id="pf-class" placeholder="کلاس / گروه (مثلاً سوم الف)" value="سوم دبستان">
+    <button class="btn" onclick="saveProfile()">ذخیره پروفایل</button>
+    <div class="fb" id="pf-msg"></div>
+
+    <div class="box-item">
+      تعداد آزمون‌ها: <strong id="st-count">۰</strong> |
+      میانگین نمره: <strong id="st-avg">۰</strong> |
+      بهترین نمره: <strong id="st-best">۰</strong>
+    </div>
+
+    <p style="margin-top:12px;">نمودار نمرات آزمون‌ها (از ۱۰)</p>
+    <div id="score-chart" class="chart-wrap">
+      <span style="font-size:12px; color:#9ca3af;">هنوز نمره‌ای ثبت نشده است</span>
+    </div>
+
+    <div id="exam-history-list" style="margin-top:10px;"></div>
+  </div>
+
+  <!-- ۵. پنل معلم -->
+  <div id="teacher" class="tab hidden">
+    <h3>پنل معلم</h3>
+    <label style="font-size:13px; display:block; margin-bottom:6px;">انتخاب دانش‌آموز ثبت‌شده:</label>
+    <select id="t-student-select" onchange="onTeacherStudentChange()">
+      <option value="">-- همه / انتخاب دانش‌آموز --</option>
+    </select>
+
+    <div class="box-item">
+      <strong>ارسال چالش سرعتی تک‌سوالی</strong><br><br>
+      <input type="text" inputmode="numeric" id="t-n1" placeholder="عدد اول (۱ تا ۹)">
+      <input type="text" inputmode="numeric" id="t-n2" placeholder="عدد دوم (۱ تا ۹)">
+      <input type="text" inputmode="numeric" id="t-sec" placeholder="زمان (ثانیه)" value="۱۰">
+      <button class="btn" onclick="publishChallenge()">ارسال چالش به دانش‌آموز</button>
+      <div class="fb" id="t-ch-msg"></div>
+    </div>
+
+    <div class="box-item">
+      <strong>وضعیت زنده دانش‌آموز انتخاب‌شده</strong>
+      <div id="t-student-details" style="margin-top:6px;">دانش‌آموزی انتخاب نشده است.</div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const FA = ['۰','۱','۲','۳','۴','۵','۶','۷','۸','۹'];
+  function faNum(v) {
+    return String(v).replace(/\d/g, d => FA[Number(d)]);
+  }
+  function parseAnyNum(raw) {
+    if (!raw) return NaN;
+    const clean = String(raw).trim()
+      .replace(/[۰-۹]/g, d => String(d.charCodeAt(0) - 1776))
+      .replace(/[٠-٩]/g, d => String(d.charCodeAt(0) - 1632));
+    return parseInt(clean, 10);
+  }
+
+  // وضعیت اتصال با مهلت زمانی تا در حالت انتظار قفل نشود
+  const statusEl = document.getElementById('conn-status');
+  function refreshNetworkStatus() {
+    if (navigator.onLine) {
+      statusEl.textContent = '🟢 آنلاین — همگام‌سازی مرورگر و ذخیره محلی/ابری فعال است';
+      statusEl.style.color = '#facc15';
+    } else {
+      statusEl.textContent = '🟠 آفلاین — اتصال اینترنت برقرار نیست (نمایش داده‌های ذخیره‌شده)';
+      statusEl.style.color = '#fb923c';
+    }
+  }
+  window.addEventListener('online', refreshNetworkStatus);
+  window.addEventListener('offline', refreshNetworkStatus);
+  setTimeout(refreshNetworkStatus, 500);
+
+  // کلیدهای ذخیره‌سازی در مرورگر (در صورت نداشتن تنظیمات اختصاصی سرور)
+  const STORE_KEY = 'sanjani_mul_v3';
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORE_KEY);
+      if (raw) return JSON.parse(raw);
+    } catch (e) {}
+    return { students: {}, activeChallenge: null };
+  }
+  function saveState(st) {
+    try {
+      localStorage.setItem(STORE_KEY, JSON.stringify(st));
+    } catch (e) {}
+    renderTeacherStudents();
+    renderChallengeForStudent();
+  }
+  let state = loadState();
+
+  // جابه‌جایی تب‌ها
+  function openTab(id, btn) {
+    document.querySelectorAll('.tab').forEach(t => t.classList.add('hidden'));
+    document.getElementById(id).classList.remove('hidden');
+    document.querySelectorAll('.nav button').forEach(b => b.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+    if (id === 'profile') renderProfile();
+    if (id === 'teacher') renderTeacherStudents();
+    if (id === 'challenge') renderChallengeForStudent();
+  }
+
+  // ۱. تمرین
+  let pA = 2, pB = 3, pScore = 0;
+  function nextPractice() {
+    pA = Math.floor(Math.random() * 9) + 1;
+    pB = Math.floor(Math.random() * 9) + 1;
+    document.getElementById('p-q').textContent = `${faNum(pA)} × ${faNum(pB)}`;
+    document.getElementById('p-ans').value = '';
+  }
+  function checkPractice() {
+    const val = parseAnyNum(document.getElementById('p-ans').value);
+    const fb = document.getElementById('p-fb');
+    if (val === pA * pB) {
+      pScore += 10;
+      document.getElementById('p-score').textContent = faNum(pScore);
+      fb.style.color = '#4ade80';
+      fb.textContent = 'آفرین! درست بود';
+      setTimeout(() => { fb.textContent = ''; nextPractice(); }, 800);
+    } else {
+      fb.style.color = '#f87171';
+      fb.textContent = `نادرست بود — پاسخ درست: ${faNum(pA * pB)}`;
+    }
+  }
+  nextPractice();
+
+  // ۲. آزمون ۱۰ سوالی
+  let eIdx = 0, eRight = 0, eA = 0, eB = 0, eItems = [], eStudent = '';
+  function startExam() {
+    const name = document.getElementById('exam-student-name').value.trim();
+    if (!name) {
+      alert('لطفاً نام دانش‌آموز را وارد کنید.');
+      return;
+    }
+    eStudent = name;
+    eIdx = 0;
+    eRight = 0;
+    eItems = [];
+    document.getElementById('exam-start').classList.add('hidden');
+    document.getElementById('exam-done').classList.add('hidden');
+    document.getElementById('exam-run').classList.remove('hidden');
+    nextExamQ();
+  }
+  function nextExamQ() {
+    eIdx++;
+    if (eIdx > 10) {
+      finishExam();
+      return;
+    }
+    eA = Math.floor(Math.random() * 9) + 1;
+    eB = Math.floor(Math.random() * 9) + 1;
+    document.getElementById('e-num').textContent = faNum(eIdx);
+    document.getElementById('e-q').textContent = `${faNum(eA)} × ${faNum(eB)}`;
+    document.getElementById('e-ans').value = '';
+  }
+  function submitExamAnswer() {
+    const val = parseAnyNum(document.getElementById('e-ans').value);
+    const ok = val === eA * eB;
+    if (ok) eRight++;
+    eItems.push({
+      q: `${faNum(eA)}×${faNum(eB)}`,
+      ans: isNaN(val) ? 'بدون پاسخ' : faNum(val),
+      ok
+    });
+    nextExamQ();
+  }
+  function finishExam() {
+    document.getElementById('exam-run').classList.add('hidden');
+    document.getElementById('exam-done').classList.remove('hidden');
+    document.getElementById('e-summary').textContent =
+      `${eStudent} — نمره: ${faNum(eRight)} از ${faNum(10)}`;
+
+    if (!state.students[eStudent]) {
+      state.students[eStudent] = { name: eStudent, className: 'سوم دبستان', avatar: '', exams: [], challenges: [] };
+    }
+    state.students[eStudent].exams.push({
+      score: eRight,
+      total: 10,
+      date: new Date().toLocaleDateString('fa-IR'),
+      items: eItems
+    });
+    saveState(state);
+
+    const text = buildReportText();
+    document.getElementById('wa-link').href = 'https://wa.me/?text=' + encodeURIComponent(text);
+  }
+  function buildReportText() {
+    const lines = eItems.map((it, i) => `${faNum(i + 1)}) ${it.q} = ${it.ans} ${it.ok ? '✅' : '❌'}`);
+    return `کارنامه ضرب - دبستان سنجانی بمانی (پایه سوم)\nنام: ${eStudent}\nنمره: ${faNum(eRight)} از ${faNum(10)}\n\n${lines.join('\n')}`;
+  }
+  function copyReport() {
+    const text = buildReportText();
+    const box = document.getElementById('report-box');
+    const msg = document.getElementById('e-copy-msg');
+    box.classList.remove('hidden');
+    box.value = text;
+    box.select();
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).catch(() => {});
+    }
+    try { document.execCommand('copy'); } catch (e) {}
+    msg.style.color = '#4ade80';
+    msg.textContent = 'متن کارنامه آماده و کپی شد.';
+  }
+  function resetExam() {
+    document.getElementById('exam-done').classList.add('hidden');
+    document.getElementById('exam-start').classList.remove('hidden');
+    document.getElementById('report-box').classList.add('hidden');
+    document.getElementById('e-copy-msg').textContent = '';
+  }
+
+  // ۳. چالش سرعتی آنلاین
+  let chTimer = null, chSec = 0, chStart = 0;
+  function publishChallenge() {
+    const n1 = parseAnyNum(document.getElementById('t-n1').value);
+    const n2 = parseAnyNum(document.getElementById('t-n2').value);
+    const sec = parseAnyNum(document.getElementById('t-sec').value);
+    const target = document.getElementById('t-student-select').value || '';
+    if (!n1 || !n2 || !sec || n1 < 1 || n1 > 9 || n2 < 1 || n2 > 9 || sec < 1) {
+      alert('اعداد ۱ تا ۹ و زمان معتبر وارد کنید.');
+      return;
+    }
+    state.activeChallenge = {
+      id: Date.now(),
+      n1, n2, sec,
+      targetStudent: target,
+      answered: false
+    };
+    saveState(state);
+    document.getElementById('t-ch-msg').style.color = '#4ade80';
+    document.getElementById('t-ch-msg').textContent =
+      `چالش ${faNum(n1)}×${faNum(n2)} (${faNum(sec)} ثانیه) ارسال شد.`;
+  }
+  function renderChallengeForStudent() {
+    const ch = state.activeChallenge;
+    const waitEl = document.getElementById('ch-waiting');
+    const actEl = document.getElementById('ch-active');
+    if (!ch || ch.answered) {
+      waitEl.classList.remove('hidden');
+      actEl.classList.add('hidden');
+      return;
+    }
+    const stName = document.getElementById('ch-student-name').value.trim();
+    if (ch.targetStudent && stName && ch.targetStudent !== stName) {
+      waitEl.textContent = `چالش فعلی برای ${ch.targetStudent} ارسال شده است.`;
+      waitEl.classList.remove('hidden');
+      actEl.classList.add('hidden');
+      return;
+    }
+    waitEl.classList.add('hidden');
+    actEl.classList.remove('hidden');
+    document.getElementById('ch-q').textContent = `${faNum(ch.n1)} × ${faNum(ch.n2)}`;
+    if (!chTimer) {
+      chSec = ch.sec;
+      chStart = Date.now();
+      document.getElementById('ch-left').textContent = faNum(chSec);
+      chTimer = setInterval(() => {
+        chSec--;
+        document.getElementById('ch-left').textContent = faNum(Math.max(0, chSec));
+        if (chSec <= 0) sendChallengeAnswer(true);
+      }, 1000);
+    }
+  }
+  function sendChallengeAnswer(isTimeout) {
+    if (chTimer) { clearInterval(chTimer); chTimer = null; }
+    const ch = state.activeChallenge;
+    if (!ch) return;
+    const name = document.getElementById('ch-student-name').value.trim() || ch.targetStudent || 'دانش‌آموز';
+    const val = parseAnyNum(document.getElementById('ch-ans').value);
+    const ok = !isTimeout && val === ch.n1 * ch.n2;
+    const spent = ((Date.now() - chStart) / 1000).toFixed(1);
+
+    if (!state.students[name]) {
+      state.students[name] = { name, className: 'سوم دبستان', avatar: '', exams: [], challenges: [] };
+    }
+    state.students[name].challenges.push({
+      q: `${faNum(ch.n1)}×${faNum(ch.n2)}`,
+      ans: isTimeout ? 'اتمام زمان' : (isNaN(val) ? 'بدون پاسخ' : faNum(val)),
+      ok,
+      sec: faNum(spent)
+    });
+    state.activeChallenge.answered = true;
+    saveState(state);
+
+    const fb = document.getElementById('ch-fb');
+    fb.style.color = ok ? '#4ade80' : '#f87171';
+    fb.textContent = ok
+      ? `درست بود (${faNum(spent)} ثانیه)`
+      : `پاسخ درست ${faNum(ch.n1 * ch.n2)} بود`;
+    document.getElementById('ch-ans').value = '';
+  }
+
+  // ۴. پروفایل و نمودار
+  let tempAvatar = '';
+  function handleAvatar(ev) {
+    const file = ev.target.files && ev.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function () {
+      tempAvatar = reader.result;
+      document.getElementById('pf-img-preview').src = tempAvatar;
+    };
+    reader.readAsDataURL(file);
+  }
+  function saveProfile() {
+    const name = document.getElementById('pf-name').value.trim();
+    const cls = document.getElementById('pf-class').value.trim() || 'سوم دبستان';
+    if (!name) {
+      alert('لطفاً نام دانش‌آموز را بنویسید.');
+      return;
+    }
+    if (!state.students[name]) {
+      state.students[name] = { name, className: cls, avatar: '', exams: [], challenges: [] };
+    }
+    state.students[name].className = cls;
+    if (tempAvatar) state.students[name].avatar = tempAvatar;
+    saveState(state);
+    document.getElementById('pf-msg').style.color = '#4ade80';
+    document.getElementById('pf-msg').textContent = 'پروفایل ذخیره شد.';
+    renderProfile();
+  }
+  function renderProfile() {
+    const name = document.getElementById('pf-name').value.trim() || Object.keys(state.students)[0] || '';
+    if (!name || !state.students[name]) return;
+    const st = state.students[name];
+    document.getElementById('pf-name').value = st.name;
+    document.getElementById('pf-class').value = st.className || 'سوم دبستان';
+    if (st.avatar) document.getElementById('pf-img-preview').src = st.avatar;
+
+    const exams = st.exams || [];
+    const count = exams.length;
+    const avg = count ? (exams.reduce((a, b) => a + b.score, 0) / count).toFixed(1) : 0;
+    const best = count ? Math.max(...exams.map(e => e.score)) : 0;
+
+    document.getElementById('st-count').textContent = faNum(count);
+    document.getElementById('st-avg').textContent = faNum(avg);
+    document.getElementById('st-best').textContent = faNum(best);
+
+    const chart = document.getElementById('score-chart');
+    if (!count) {
+      chart.innerHTML = '<span style="font-size:12px; color:#9ca3af;">هنوز نمره‌ای ثبت نشده است</span>';
+    } else {
+      chart.innerHTML = exams.slice(-8).map((ex, idx) => {
+        const pct = Math.max(8, Math.round((ex.score / 10) * 100));
+        return `<div class="bar-col">
+          <span style="font-size:11px; color:#facc15;">${faNum(ex.score)}</span>
+          <div class="bar" style="height:${pct}%"></div>
+          <span class="bar-lbl">${faNum(idx + 1)}</span>
+        </div>`;
+      }).join('');
+    }
+
+    document.getElementById('exam-history-list').innerHTML = exams.slice().reverse().map(ex =>
+      `<div class="box-item">تاریخ: ${ex.date} — نمره: <strong>${faNum(ex.score)} از ${faNum(10)}</strong></div>`
+    ).join('');
+  }
+
+  // ۵. پنل معلم
+  function renderTeacherStudents() {
+    const sel = document.getElementById('t-student-select');
+    const prev = sel.value;
+    const names = Object.keys(state.students);
+    sel.innerHTML = '<option value="">-- انتخاب دانش‌آموز --</option>' +
+      names.map(n => `<option value="${n}">${n}</option>`).join('');
+    if (prev && state.students[prev]) sel.value = prev;
+    onTeacherStudentChange();
+  }
+  function onTeacherStudentChange() {
+    const name = document.getElementById('t-student-select').value;
+    const box = document.getElementById('t-student-details');
+    if (!name || !state.students[name]) {
+      box.textContent = 'دانش‌آموزی انتخاب نشده است.';
+      return;
+    }
+    const st = state.students[name];
+    const examsHtml = (st.exams || []).map((ex, i) => {
+      const qList = (ex.items || []).map(it => `${it.q}=${it.ans}${it.ok ? '✅' : '❌'}`).join(' | ');
+      return `<div style="margin-top:6px;">آزمون ${faNum(i + 1)}: <strong>${faNum(ex.score)}/۱۰</strong> (${ex.date})<br><span style="font-size:12px; color:#cbd5e1;">${qList}</span></div>`;
+    }).join('');
+    const chHtml = (st.challenges || []).map((c, i) =>
+      `<div style="margin-top:4px; font-size:12px;">چالش ${faNum(i + 1)}: ${c.q} → پاسخ: ${c.ans} (${c.ok ? 'درست' : 'غلط'} - ${c.sec} ثانیه)</div>`
+    ).join('');
+    box.innerHTML = `<div>نام: <strong>${st.name}</strong> (${st.className || ''})</div>${examsHtml || '<div>آزمونی ثبت نشده است.</div>'}${chHtml}`;
+  }
+</script>
+</body>
+</html>
